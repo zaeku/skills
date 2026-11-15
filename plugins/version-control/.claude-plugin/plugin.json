@@ -1,7 +1,7 @@
 {
   "name": "version-control",
-  "version": "0.5.1",
-  "description": "Work inside a Jujutsu repository without losing anyone's files. Verified against jj 0.46.0.",
+  "version": "0.6.0",
+  "description": "Work inside a Jujutsu repository without losing anyone's files. Verified against jj 0.47.1.",
   "author": {
     "name": "zaeku",
     "url": "https://github.com/zaeku"
