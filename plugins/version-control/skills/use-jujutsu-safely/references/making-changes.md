@@ -52,7 +52,7 @@ Apply these cases:
 - A description is wrong, or a named revision needs one: Run `jj describe -r <id> -m "<message>"`.
 - You are editing an existing commit in place after `jj edit`: Run `jj describe -m "<message>"`.
 - The task requires selected changes in separate commits: Use `jj split` after you inspect its help for the installed version.
-- The working-copy commit must be discarded: Record the commit ID first. `jj abandon` of a working-copy commit also removes that commit's files from disk and prints only `removed <n> files`, and the content stays readable through that ID. Then run `jj abandon -r <revision>` on that explicit revision.
+- The working-copy commit must be discarded: Record the commit ID first. `jj abandon` of a working-copy commit also removes that commit's files from disk, which it reports as one `removed <n> files` among its ordinary output, and the content stays readable through that ID. Measured again on jj 0.47.1. Then run `jj abandon -r <revision>` on that explicit revision.
 
 By default a bookmark does not follow `jj commit`, and one setting changes that. See [bookmarks-and-remotes.md](bookmarks-and-remotes.md).
 

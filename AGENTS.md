@@ -29,22 +29,26 @@ or run `jj help <command>`. The rules that cost something here:
 - Do not discard existing changes. The user loses work that no commit holds.
   Existing changes belong to the user unless a task identifies them as agent
   changes.
-- **Sign before you push.** GitHub rejects an unsigned push to `main`.
+- **Let the push sign.** GitHub rejects an unsigned push to `main`. Set
+  `revsets.git-sign-on-push` once per clone, then push and do nothing else:
 
-  1. Run `jj sign`. It takes the `revsets.sign` revset, set here to
-     `reachable(@-, mutable())`. That revset reaches in both directions, so it
-     includes `@` as a descendant of `@-` whenever anything is signed at all.
-  2. Run `jj unsign -r @`. Add `--ignore-working-copy` when the repository will
-     no longer open; that flag skips the snapshot and not the revset, so it
-     prevents nothing else here.
-  3. Push.
+  ```sh
+  jj config set --repo revsets.git-sign-on-push '~signed() & mine()'
+  ```
 
-  Do not leave `@` signed. `behavior = "keep"` preserves a signature through a
-  rewrite, every jj command rewrites `@`, and a signed `@` asks 1Password on
-  `jj status`. Nothing is signed as it is made, because jj signs the
-  working-copy commit on every snapshot and each signature is a prompt.
-  Unsigning after the push is safe, since `@` is neither pushed nor a parent of
-  anything.
+  The default is `none()`, and the setting lives under `~/.config/jj/repos/`,
+  not in the repository, so a fresh clone starts without it. Read it with
+  `jj config list --include-defaults revsets.git-sign-on-push`. With it set,
+  `jj git push` signs what it is about to send, in a separate operation before
+  the push, and sends it.
+
+  `@` stays unsigned, which is what matters. `signing.behavior = "keep"`
+  preserves a signature through a rewrite, every jj command rewrites `@`, and a
+  signed `@` asks 1Password on every `jj status` — so never sign `@` yourself.
+  The push rebases `@` onto the commits it signed and leaves it unsigned.
+
+  The old procedure was `jj sign`, then `jj unsign -r @`, then push. Use it only
+  where `revsets.git-sign-on-push` is unset, and unsign `@` before you push.
 
 ## Release a plugin
 

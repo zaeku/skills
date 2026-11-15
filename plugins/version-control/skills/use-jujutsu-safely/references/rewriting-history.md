@@ -53,7 +53,7 @@ Step 5 gives you back a repository whose history is the rewritten one. You lose 
 
 **Do not restore the deleted working-copy commit from the backup.** Its ancestors are the commits you just rewrote, so restoring it returns the content you removed to the object store.
 
-Measured once on jj 0.44.0, with `git filter-repo` a40bce5, on 2026-09-05.
+Measured on jj 0.44.0 and again on 0.47.1, with `git filter-repo` 2.47.0 (a40bce5) both times. The 0.47.1 run removed a file from every commit and read every remaining blob back to confirm it was gone. Skipping step 3 was measured too: `jj status` then fails with `Internal error: Failed to check out a commit` and `Object <id> of type commit not found`, and `--ignore-working-copy` and `jj workspace update-stale` fail on the same object.
 
 ## `jj sign`
 
@@ -62,6 +62,8 @@ Measured once on jj 0.44.0, with `git filter-repo` a40bce5, on 2026-09-05.
 Sign before a push and never after one. A pushed commit is immutable, and Jujutsu refuses to rewrite it.
 
 Jujutsu re-signs a commit it has already signed, because it cannot tell that a signature is yours without producing one. Signing a range of ten is ten signing operations, and a hardware key or a password manager may ask about each.
+
+**`jj git push` can do the signing itself, from jj 0.47.1.** Set `revsets.git-sign-on-push` to the revset of commits to sign, and the push signs them in a separate operation before it sends anything, so a failed push leaves them signed and the next push does not sign again. It replaces the deprecated `git.sign-on-push` boolean, which migrates to `~signed() & mine()`. Measured on 0.47.1 with that revset and `signing.behavior = "keep"`: the push signed the two commits under the bookmark, rebased the working-copy commit onto the rewritten parent, **left `@` unsigned**, and exited 0; a second push signed only the new commit. Nothing is signed while you work, everything that leaves is signed, and no command has to unsign `@` afterwards.
 
 ## `jj absorb`
 

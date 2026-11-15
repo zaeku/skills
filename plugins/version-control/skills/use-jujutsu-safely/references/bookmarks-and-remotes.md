@@ -40,7 +40,7 @@ Confirm the result with `jj bookmark list`. Four limits apply:
 
 Do not push unless the user authorized a change to the remote. A push changes shared state.
 
-One push can reach more than one remote. `jj git push` takes its remotes from `git.push`, and a list there pushes the bookmark to every remote in it, in one command, with one line of output per remote — measured on jj 0.46.0. With `git.push` unset it pushes to `origin`. Read the setting before you push:
+One push can reach more than one remote. `jj git push` takes its remotes from `git.push`, and a list there pushes the bookmark to every remote in it, in one command, with one block of output per remote — measured on jj 0.46.0 and again on 0.47.1. With `git.push` unset it pushes to `origin`. Read the setting before you push:
 
 ```sh
 jj config list --include-defaults git.push
@@ -68,7 +68,9 @@ Apply these cases:
 - The remote moved ahead: Run `jj git fetch`. Then rebase onto the remote bookmark. Then push again. Do not force push.
 - The remote rejects the push with `protected branch hook declined`: branch protection refused the push, and the message does not name which rule. An unsigned commit is one cause, measured on GitHub. Read the protection rules on that branch, satisfy what they require, then push again. Do not force push.
 
-A `pre-push` hook does not run under Jujutsu. `jj git push` does not execute Git's hooks and `git push` does, measured on jj 0.44.0 and again on 0.45.1. A repository that guards its pushes with a hook has no guard when the push comes from Jujutsu.
+**No client-side Git hook runs under Jujutsu.** `jj git push` does not execute them and `git push` does, measured on jj 0.44.0, 0.45.1 and 0.47.1. The 0.47.1 run installed ten hooks — `pre-commit`, `prepare-commit-msg`, `commit-msg`, `post-commit`, `post-checkout`, `post-merge`, `pre-push`, `post-rewrite`, `reference-transaction`, `post-index-change` — in a colocated repository and ran `jj commit`, `jj new`, `jj describe`, `jj edit`, a snapshot and `jj git push` against them. None fired. The same `git push` fired `reference-transaction` and `pre-push`. A repository that guards its commits or its pushes with a client-side hook has no guard when the command comes from Jujutsu.
+
+**The remote's own hooks do run**, because the push itself is an ordinary Git push. `pre-receive`, `update` and `post-receive` all fired on the remote for `jj git push`, measured on jj 0.47.1 against a local bare repository. An `update` hook that exits 1 stops the push: Jujutsu prints the hook's stderr as `remote:` lines, then `Warning: The remote rejected the following updates:` with `(reason: hook declined)`, and exits 1. The remote bookmark stays where it was and the local bookmark keeps its `*`, so nothing has to be undone.
 
 Do not invent a remote name or bookmark name. Read both names from repository state.
 

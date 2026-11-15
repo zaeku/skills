@@ -21,7 +21,7 @@ Apply these cases:
 - `.jj` and `.git` exist: Treat the repository as colocated. Use `jj` for commits and history edits.
 - `.jj` does not exist: Initialize Jujutsu when the user asks for it. Do not initialize it otherwise. Name the mode before you run the command.
 
-**`jj git init` and `jj git clone` produce a colocated repository.** `git.colocate` defaults to `true` on jj 0.46.0, for `jj git init`, `jj git clone` and `jj workspace add` alike. Pass `--no-colocate` when the user asked for Jujutsu alone, and read `jj config list --include-defaults git.colocate` first when the outcome matters: a machine that sets it to `false` inverts the default, and `--colocate` overrides it.
+**`jj git init` and `jj git clone` produce a colocated repository.** `git.colocate` defaults to `true` on jj 0.47.1, for `jj git init`, `jj git clone` and `jj workspace add` alike. Pass `--no-colocate` when the user asked for Jujutsu alone, and read `jj config list --include-defaults git.colocate` first when the outcome matters: a machine that sets it to `false` inverts the default, and `--colocate` overrides it.
 
 An existing Git repository can only be adopted colocated. `jj git init` in one imports its history and keeps the `.git` in place.
 
@@ -35,13 +35,13 @@ jj config list --include-defaults <name>
 
 The rest of this skill assumes them.
 
-**1. There is no staging area, and every `jj` command snapshots first.** `@` is the working-copy commit and every file edit is already part of it. A generated file or a build output enters `@` as soon as it exists. A command you think of as read-only — `jj status`, `jj log` — snapshots the working copy before it runs. A snapshot writes a commit, so a repository with commit signing configured signs on every command. A file above the snapshot size limit is the one thing that does not enter `@`. Jujutsu refuses that file alone: it exits 0, leaves the file untracked, and records every other file normally. Add its pattern to `.gitignore`.
+**1. There is no staging area, and every `jj` command snapshots first.** `@` is the working-copy commit and every file edit is already part of it. A generated file or a build output enters `@` as soon as it exists. A command you think of as read-only — `jj status`, `jj log` — snapshots the working copy before it runs. A snapshot writes a commit, so a repository with commit signing configured signs on every command. **Where the signing key needs a human — a password manager that asks to unlock, or to approve each signature — that dialog is in front of the user, not in your terminal, and `jj status` waits on it with no output and no timeout.** A command of yours that produces nothing for a long time is that, often enough to check it first: stop the command and tell the user what their key store is asking. `--ignore-working-copy` reads the repository without a snapshot in the meantime. A file above the snapshot size limit is the one thing that does not enter `@`. Jujutsu refuses that file alone: it exits 0, leaves the file untracked, and records every other file normally. Add its pattern to `.gitignore`.
 
-**The exception to rule 1: a workspace that is not yours loses files instead of snapshotting them.** That starts when another workspace rewrites the change this one has checked out — `jj rebase -r`, `jj abandon -r`. This workspace's working copy is then stale, and `jj workspace update-stale` removes the files it cannot account for: at least every file Jujutsu never snapshotted there, and snapshotted ones too.
+**The exception to rule 1: a workspace that is not yours loses files instead of snapshotting them.** That starts when another workspace rewrites the change this one has checked out, as `jj rebase -r` does. This workspace's working copy is then stale, and `jj workspace update-stale` removes the files it cannot account for: at least every file Jujutsu never snapshotted there, and snapshotted ones too.
 
 `snapshot.auto-update-stale` decides who runs that command. The default is `false`, so the workspace refuses every `jj` command with `Error: The working copy is stale` until someone clears it by hand. Set to `true`, the next `jj` command clears it and exits 0.
 
-Run `jj util snapshot` in every other workspace **before** you rewrite anything. Afterwards is too late: a stale workspace refuses `jj util snapshot` as well. See [concurrent-agents.md](references/concurrent-agents.md).
+Run `jj util snapshot` in every other workspace **before** you rewrite anything. Afterwards is too late: a stale workspace refuses `jj util snapshot` as well, and what is left is `cp`, or a `jj workspace remove` that takes the directory with it. See [concurrent-agents.md](references/concurrent-agents.md).
 
 **2. Name revisions by ID. Never by position.** Each of these names whatever sits there at that instant: `heads(...)`, `@-`, "the tip", and any shell substitution that resolves one of them. A rebase, another workspace or a snapshot changes what they resolve to. The next command then acts on a different commit, and it reports nothing.
 
