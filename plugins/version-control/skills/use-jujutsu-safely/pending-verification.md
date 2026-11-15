@@ -54,9 +54,39 @@ release notes named workspace attribution and stale-workspace removal. Two of th
   `@` unsigned, the same command exits 0. That is the whole reason not to leave `@` signed, and
   it had been asserted in this repository's `AGENTS.md` without a measurement behind it.
 
-Noted in passing, not a skill claim: a bare `description(base)` matches nothing where
-`description(substring:base)` matches, and the empty result exits 0. The skill names no revset
-with a string pattern, so nothing had to change.
+Two traps this pass hit while using jj rather than while testing it, now in the skill because an
+agent will hit them the same way. They also bought the skill a fifth rule — see below:
+- A bare `description(base)` is an exact match and finds nothing where `description(substring:base)`
+  finds the commit. `jj log` and `jj diff` then print nothing and exit 0, and `jj abandon` reports
+  `No revisions to abandon.` and exits 0. Rule 2 of `SKILL.md` covers a name that resolves to the
+  wrong commit; it now covers a name that resolves to none.
+- `jj bookmark set <name>` **creates** the bookmark when the name does not exist, exit 0,
+  distinguished from a move only by `Created` instead of `Moved` in its output. This pass invented
+  a `main` in a local-only repository that had never had a bookmark, and `jj bookmark delete`
+  undid it. `bookmarks-and-remotes.md` has the case.
+
+## Why the skill grew a fifth rule
+
+Not a measurement. This pass was the first time the skill's own maintainer used jj heavily for a
+whole session, and two of the traps that cost time were already documented — `--allow-backwards`
+is one line of `bookmarks-and-remotes.md`, and it was walked past anyway. The reason is worth
+recording, because it is a property of the skill and not of the reader.
+
+Thirteen places across `SKILL.md` and six references describe the same failure: the command
+exits 0 and reports, in ordinary output, that it did something other than what was asked. Each
+was filed under its own topic — snapshotting, committing, bookmarks, workspaces — so an agent
+meets the pattern once per topic, as a detail of that topic, and never as a pattern. Nothing
+primed it for the twelve instances it had not read.
+
+Rule 5 names the shape (did nothing / did less / did more / did it elsewhere) with one example
+each, and says to read the printed line rather than the exit code. The per-topic statements stay
+where they are: they carry the exact output, which is what a reader needs once the rule has told
+them to look. The routing line for `recovering.md` changed with it — "a result you did not
+expect" never fires when the result is a quiet success, so it now also fires on a result you did
+not read.
+
+Whether this works is not something this pass can measure. The test is whether the next session
+walks past a documented trap.
 
 The rest of the release is outside what the skill defends. The `Timestamp.format()` break, the
 remote-tracking-ref break for non-colocated repositories and the colocated staging-area fixes all

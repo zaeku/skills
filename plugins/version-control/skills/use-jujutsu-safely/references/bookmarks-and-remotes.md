@@ -17,6 +17,7 @@ Change a bookmark only when the user requested the change. Then apply these case
 - The bookmark already points to the required commit: Do not move it.
 - The bookmark must move forward: Use `jj bookmark set <name> -r <revision>`.
 - The bookmark must move backward or sideways: Add `--allow-backwards`. `jj bookmark set` moves a bookmark forward only without it.
+- The name does not exist yet: `jj bookmark set` **creates it**, exits 0, and says `Created 1 bookmarks` where a move says `Moved 1 bookmarks`. The verb in that line is the only difference. A repository that keeps no bookmarks — one that is local-only, or one whose bookmarks live elsewhere — gets a new one from a command you meant as a move, so read the name back from `jj bookmark list` before you set it. Remove one you created by mistake with `jj bookmark delete <name>`.
 
 ## Whether a bookmark follows `jj commit`
 

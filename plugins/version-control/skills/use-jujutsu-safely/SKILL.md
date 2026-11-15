@@ -31,7 +31,7 @@ An existing Git repository can only be adopted colocated. `jj git init` in one i
 jj config list --include-defaults <name>
 ```
 
-## Four rules that hold whatever you are doing
+## Five rules that hold whatever you are doing
 
 The rest of this skill assumes them.
 
@@ -43,7 +43,7 @@ The rest of this skill assumes them.
 
 Run `jj util snapshot` in every other workspace **before** you rewrite anything. Afterwards is too late: a stale workspace refuses `jj util snapshot` as well, and what is left is `cp`, or a `jj workspace remove` that takes the directory with it. See [concurrent-agents.md](references/concurrent-agents.md).
 
-**2. Name revisions by ID. Never by position.** Each of these names whatever sits there at that instant: `heads(...)`, `@-`, "the tip", and any shell substitution that resolves one of them. A rebase, another workspace or a snapshot changes what they resolve to. The next command then acts on a different commit, and it reports nothing.
+**2. Name revisions by ID. Never by position.** Each of these names whatever sits there at that instant: `heads(...)`, `@-`, "the tip", and any shell substitution that resolves one of them. A rebase, another workspace or a snapshot changes what they resolve to. The next command then acts on a different commit, and it reports nothing. A revset that matches **nothing** is the same failure with a quieter face: `jj log` and `jj diff` print nothing and exit 0, and a command that should have changed something reports `No revisions to abandon.` and exits 0 too. String patterns are where this bites — `description(base)` is an exact match and finds nothing where `description(substring:base)` finds the commit. Resolve the revset to an ID and confirm the ID before you act on it.
 
 This matters most for `jj describe`, which overwrites a description without asking. It also takes its revisions positionally, so one `jj describe -r <revset> -m "<message>"` overwrites the description of every commit the revset resolves to.
 
@@ -59,6 +59,15 @@ When you do name a revision:
 **3. Do not alter unrelated changes.** They can belong to the user or to another agent. This includes describing a change you did not create and rebasing a change someone else is working on.
 
 **4. Never repair Jujutsu state with Git.** `git reset`, `git checkout --` and force pushes make the Git view and the Jujutsu view disagree. Recovery is in [recovering.md](references/recovering.md).
+
+**5. Exit 0 says the command ran, not that it did what you asked.** Jujutsu almost never fails for the mistakes that cost you something. It succeeds, reports what it actually did in one line of ordinary output, and leaves you to notice. The same shape recurs across every area of this skill:
+
+- **It did nothing.** A revset that matches nothing: `jj log` and `jj diff` print nothing, `jj abandon` says `No revisions to abandon.`
+- **It did less.** `jj commit -m "<message>" <path>` commits that path alone and leaves the rest in the new `@`. A file over the snapshot size limit stays untracked while every other file is recorded.
+- **It did more.** `jj bookmark set <name>` creates the bookmark when the name is new — `Created`, not `Moved`. `jj workspace update-stale` removes files as it clears the stale state.
+- **It did it elsewhere.** `jj edit` on a revision another workspace has checked out succeeds with no warning and leaves two workspaces on one change ID.
+
+So read the line the command printed, and check that it names what you meant: the count, the verb, the ID. An exit code is not evidence. Where a reference states one of these cases, it states the exact output for this reason.
 
 ## Inspect before you change state
 
@@ -92,9 +101,9 @@ That writes `~/.config/jj/repos/<hash>/config.toml`, outside the working copy. I
 | [concurrent-agents.md](references/concurrent-agents.md) | create or repair a workspace, run `jj undo`, `jj op restore` or `jj op abandon`, rewrite a change another workspace has checked out, act on a divergent change, or when more than one agent shares the repository |
 | [ids-and-templates.md](references/ids-and-templates.md) | read repository state at scale, or resolve an ambiguous ID |
 | [conflicts.md](references/conflicts.md) | act on a conflict Jujutsu reports |
-| [recovering.md](references/recovering.md) | act after a command produced a result you did not expect, or when content appears to be missing |
+| [recovering.md](references/recovering.md) | act after a command produced a result you did not expect, or reported one you did not read, or when content appears to be missing |
 
-[conflicts.md](references/conflicts.md) and [recovering.md](references/recovering.md) are the ones agents reach for late. Read them at the first sign, not after a second command has made the state harder to diagnose.
+[conflicts.md](references/conflicts.md) and [recovering.md](references/recovering.md) are the ones agents reach for late. Read them at the first sign, not after a second command has made the state harder to diagnose. The first sign is usually a line of output that did not match what you expected to do, under an exit code of 0 — rule 5.
 
 ## Report the result
 
