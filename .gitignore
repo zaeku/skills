@@ -2,3 +2,4 @@
 scratch/
 *.local.md
 plugins/*/evals/results/
+plugins/*/evals/real-*/

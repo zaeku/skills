@@ -20,17 +20,32 @@ The **author** is whoever wrote the text, who may be someone else.
 
 ## Procedure
 
-1. Read front to back, once, slowly. Reading finds structure defects. Scanning
-   does not.
+The pass goes over the text twice. The reading finds what a reader meets. The
+scanning finds what a reader does not notice and pays for anyway. Neither one
+replaces the other.
+
+### Reading
+
+1. Read front to back, once, slowly. Reading finds the structure defects that no
+   scan reaches.
 2. Stop where the reading stumbles. Name that point, not the section holding it.
-3. Run the rules on what you read.
-4. Ask the questions at the end of each section.
-5. Raise at most five findings. A section with no defect gets none.
-6. Count everything you ask the writer to change, inside the numbering and
-   outside it. A pass that reports twenty has told the writer nothing about
-   which three matter.
-7. Stop there and wait for the writer.
-8. Hold an opinion. Give the arguments on both sides. The verdict is the
+3. Ask the questions at the end of each section.
+
+### Scanning
+
+4. Take the rules in order, R1 through R10. Apply each one to the whole text,
+   one rule at a time. A rule you skipped has not reported that it found
+   nothing.
+
+### Reporting
+
+5. Order the findings by what they cost the reader, and report them in that
+   order. A section with no defect gets none.
+6. Where two findings cost the same, the one a rule found comes first.
+7. Mark where the ones worth acting on now end. A flat list of twenty leaves
+   the writer no way to tell which three matter.
+8. Stop there and wait for the writer.
+9. Hold an opinion. Give the arguments on both sides. The verdict is the
    writer's.
 
 ## Rules
