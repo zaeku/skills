@@ -1,7 +1,7 @@
 {
   "name": "agent-authoring",
   "version": "0.2.1",
-  "description": "Apply nine rules to instructions an agent will read — eight adapted from ASD-STE100, plus one that keeps the reason for an instruction out of the file, and diagnose an instruction an agent skipped or half-followed.",
+  "description": "Two revision passes, one per reader. instruction-clarity applies nine rules to text an agent will read. manuscript-clarity reads a draft people will read, front to back, for the defects a reader meets.",
   "author": {
     "name": "zaeku",
     "url": "https://github.com/zaeku"
@@ -12,6 +12,8 @@
     "skills",
     "prompts",
     "documentation",
-    "controlled-language"
+    "controlled-language",
+    "writing",
+    "editing"
   ]
 }

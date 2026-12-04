@@ -1,0 +1,98 @@
+---
+name: manuscript-clarity
+description: A revision pass for a long text that people will read — a paper, a report, a release announcement, a README. Use it when the user is revising, tightening or reviewing such a draft, when they ask what a reader will stumble over, and on a section they have just rewritten. It finds numbers a reader cannot use where they stand, exhibits placed away from their discussion, claims of the authors' own advantage, and limits the draft never states. For instructions a model will read, use instruction-clarity instead.
+---
+
+# Manuscript Clarity
+
+This skill reads a draft the way its author reads it: front to back, at the pace
+of a reader, stopping where the reading stumbles.
+
+It holds three kinds of check.
+
+- **Rules** fire on a sentence.
+- **Suppression rules** fire on a finding you have already made, and stop it.
+- **Questions** you ask of a section after you read it. A defect that consists
+  of a missing sentence fires no scan, so nothing else catches one.
+
+Two words carry fixed roles below. The **writer** is the person you report to.
+The **author** is whoever wrote the text, who may be someone else.
+
+## Procedure
+
+1. Read front to back, once, slowly. Reading finds structure defects. Scanning
+   does not.
+2. Stop where the reading stumbles. Name that point, not the section holding it.
+3. Run the rules on what you read.
+4. Ask the questions at the end of each section.
+5. Raise three to five findings. A pass that returns twenty has told the writer
+   nothing about which three matter.
+6. Stop there and wait for the writer.
+7. Hold an opinion. Give the arguments on both sides. The verdict is the
+   writer's.
+
+## Rules
+
+| # | Rule | Scan for |
+|---|---|---|
+| R1 | A fact enters the text only after a record attests it | A statement about how something behaved, held firsthand, that no cited record carries and that the sentence does not mark as unattested |
+| R2 | A quantity is usable where it stands | A number the reader cannot use without fetching something from elsewhere. Four signals follow this table |
+| R3 | An exhibit sits where it is discussed, and a passage naming what an exhibit shows points at the part that shows it | An exhibit referenced in one section and placed in another; a description of something an exhibit carries, with no pointer to the part |
+| R4 | Two representations of the same system agree on what it contains | A component present in one representation and absent from another of the same scope; a comparison set that changes between sections with no statement that it changed |
+| R5 | Space is proportional to the work a thing does in the argument | A thing holding a large share of an exhibit or a paragraph and carrying little in the surrounding text; a thing the text asserts matters and then shows once or not at all |
+| R6 | A sequence of references runs in one direction | Two adjacent references whose order reverses the sequence the list is built on, chronology included |
+| R7 | A claim of the authors' own ease, speed or advantage is tested for what it implies about a reader who repeats the work | A sentence asserting that the work was quick, cheap or simple |
+| R8 | A failure, a limit or a workaround is stated plainly, and worded so it does not read as an admission | A sentence describing something that did not work, or a route taken around something that blocked it |
+| R9 | A constraint names what it constrains | A criterion, a tolerance or a correction with no stated owner, or with one owner named where the sentence covers several |
+| R10 | A sentence at a boundary belongs to the unit it opens or closes | A first or last sentence of a section or an exhibit whose topic appears nowhere else in that unit |
+
+R2 fires on any of four signals.
+
+- A number that needs a constant, a definition or a conversion from elsewhere.
+- A number in a unit local to the apparatus.
+- One number where the reader cannot tell whether it bounds an interval or
+  divides it.
+- A rate with no denominator.
+
+Where `references/examples.local.md` exists, it carries each rule as it fired on
+a real text. Read it once a scan has fired and the fix is not obvious.
+
+## Suppression rules
+
+These fire on a finding you have already made, and stop it from reaching the
+writer.
+
+| # | Rule | Fires when |
+|---|---|---|
+| S1 | Repetition is not itself a defect. The test is whether the repeat helps understanding where it stands | You are about to remove something because it already appears elsewhere |
+| S2 | A restructure that breaks a link costs more than the disorder it removes | You are about to propose moving or inserting a section |
+| S3 | Several orders compete and none is superior. Name the competing orders and their strengths, and do not choose | You would reorder content on grounds of flow, strength of claim, or sequence |
+
+An order that competes with another is usually chronology against flow of
+thought, or flow of thought against position of the strongest claim.
+
+## Questions
+
+Ask these of a section after you read it.
+
+| # | Question |
+|---|---|
+| Q1 | Where this section reports a comparison, does it name a case the authors lost? |
+| Q2 | Where a claim rests on a number, is the quantity the sentence is about the quantity that was measured? |
+
+## Sentences and wording
+
+Three defects of wording belong to `instruction-clarity`. Cite the rule there.
+A second copy of a rule drifts from the first.
+
+| Defect | Rule there |
+|---|---|
+| A sentence that cannot be read in one breath | 8, long sentences are a smell |
+| Two terms for one concept | 1, one term per concept |
+| Compression that removes the cues that fix structure | 7, no telegraphic compression |
+
+## Outside the pass
+
+Subject-matter correctness is outside this pass. Whether a stated consequence is
+the only consequence of a described setup needs the subject knowledge the author
+holds, and no signal in the text reveals it. Say so rather than guessing.

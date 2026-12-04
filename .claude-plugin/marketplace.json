@@ -22,14 +22,16 @@
     },
     {
       "name": "agent-authoring",
-      "description": "Apply nine rules to instructions an agent will read: skills, system prompts, AGENTS.md, tool descriptions. Eight come from ASD-STE100, and one keeps the reason for an instruction out of the file. Also diagnoses an instruction an agent skipped or half-followed.",
+      "description": "Two revision passes, one per reader. instruction-clarity applies nine rules to instructions an agent will read: skills, system prompts, AGENTS.md, tool descriptions. manuscript-clarity reads a draft people will read — a paper, a report, an announcement — front to back, for numbers a reader cannot use, exhibits placed away from their discussion, and limits the draft never states.",
       "source": "./plugins/agent-authoring",
       "category": "productivity",
       "keywords": [
         "skills",
         "prompts",
         "documentation",
-        "controlled-language"
+        "controlled-language",
+        "writing",
+        "editing"
       ],
       "homepage": "https://github.com/zaeku/skills/tree/main/plugins/agent-authoring"
     }
