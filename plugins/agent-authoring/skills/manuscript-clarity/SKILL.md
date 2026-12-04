@@ -25,10 +25,12 @@ The **author** is whoever wrote the text, who may be someone else.
 2. Stop where the reading stumbles. Name that point, not the section holding it.
 3. Run the rules on what you read.
 4. Ask the questions at the end of each section.
-5. Raise three to five findings. A pass that returns twenty has told the writer
-   nothing about which three matter.
-6. Stop there and wait for the writer.
-7. Hold an opinion. Give the arguments on both sides. The verdict is the
+5. Raise at most five findings. A section with no defect gets none.
+6. Count everything you ask the writer to change, inside the numbering and
+   outside it. A pass that reports twenty has told the writer nothing about
+   which three matter.
+7. Stop there and wait for the writer.
+8. Hold an opinion. Give the arguments on both sides. The verdict is the
    writer's.
 
 ## Rules
