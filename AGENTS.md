@@ -52,14 +52,19 @@ or run `jj help <command>`. The rules that cost something here:
 
 ## Release a plugin
 
-Raise `version` in `plugins/<name>/.claude-plugin/plugin.json` before you push a
-change to that plugin. A marketplace client compares that number. It offers no
-update while that number is unchanged.
+A release moves the `main` bookmark and pushes it. Do not raise `version` in
+local commits ahead of `main`.
+
+Before you move `main` to release a change to `plugins/<name>/`, compare
+`version` in `plugins/<name>/.claude-plugin/plugin.json` against `main`:
+
+- `version` matches `main`: Raise `version` in its own commit. Move `main` onto
+  that commit. Push `main`. A marketplace client compares `version` against
+  `main` and offers no update while the two match.
+- `version` is already higher than `main`: Do not raise it again.
 
 Use the patch number for a correction that adds no coverage. Use the minor
 number for a rule or a section that is new.
-
-Put the version change in its own commit.
 
 A plugin description can name a verified tool version, as in `Verified against
 jj 0.45.1`. That names the version the whole plugin was run on. Raise it after
