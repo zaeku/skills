@@ -84,8 +84,10 @@ R2 fires on any of five signals.
 - Numbers the reader cannot combine where they stand, such as percentages
   summing past 100 with no statement that categories overlap.
 
-Where `references/examples.local.md` exists, it carries each rule as it fired on
-a real text. Read it once a scan has fired and the fix is not obvious.
+`references/examples.md` carries synthetic worked examples for the rules most
+prone to ambiguity. Where `references/examples.local.md` also exists, it carries
+local real-text examples. Read either file once a scan has fired and the fix is
+not obvious.
 
 ## Suppression rules
 

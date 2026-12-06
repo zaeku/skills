@@ -50,7 +50,7 @@ exhibit placed away from its discussion, two representations of one system that
 disagree, a claim of the authors' own advantage. Three suppression rules fire on
 a finding the pass has already made and stop it, because a reviewer that reports
 every repetition and every reorderable paragraph buries the three findings that
-matter. Two questions are asked of a section after reading it, since a defect
+matter. Three questions are asked of a section after reading it, since a defect
 that consists of a missing sentence cannot fire a scan, and an unstated limit is
 the defect a draft's own author is least able to see.
 
@@ -58,10 +58,10 @@ The rules come from one author's front-to-back read of one manuscript. They were
 rewritten to name text features rather than objects of that field, and tested
 against a software release announcement, where seven of thirteen fired.
 
-Worked examples live in `references/examples.local.md`, which the plugin does
-not ship and version control does not track: an example names the text it was
-found in, and reads as criticism of it. Write your own as the rules meet your
-field. The pass runs without the file.
+Synthetic worked examples live in `references/examples.md`. Real-text notes can
+be kept in `references/examples.local.md`, which the plugin does not ship and
+version control does not track: a real-text example names the text it was found
+in, and reads as criticism of it. The pass runs without the local file.
 
 Subject-matter correctness is out of scope. No signal in a text reveals whether
 a stated consequence is the only one, so that part of a review stays with the
