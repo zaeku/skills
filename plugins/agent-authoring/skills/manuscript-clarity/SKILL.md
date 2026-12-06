@@ -64,7 +64,7 @@ replaces the other.
 | # | Rule | Scan for |
 |---|---|---|
 | R1 | A factual claim enters the text only after a source or record attests it | A factual claim presented from firsthand knowledge that cites no source or evidence and does not mark itself as unverified, especially where neighboring claims cite sources |
-| R2 | A figure or reference is usable where it stands | A figure, term or setting the reader cannot interpret without jumping elsewhere in the text or outside it. Six signals follow this table |
+| R2 | A figure or reference is usable where it stands | A figure, term or setting the reader cannot interpret without jumping elsewhere in the text or outside it. The signals follow this table |
 | R3 | An exhibit sits where it is discussed, and a passage naming what an exhibit shows points at the part that shows it | An exhibit referenced in one section and placed in another; a description of something an exhibit carries, with no pointer to the part |
 | R4 | Two views of the same subject agree on what they include | An item present in one view (list, table, diagram or summary) and absent from another of the same scope; a comparison set that changes between sections with no statement that it changed |
 | R5 | Space is proportional to the work a thing does in the argument | A thing holding a large share of an exhibit or a paragraph and carrying little in the surrounding text; a thing the text asserts matters and then shows once or not at all |
@@ -75,7 +75,7 @@ replaces the other.
 | R10 | A sentence at a boundary belongs to the unit it opens or closes | A first or last sentence of a section or an exhibit whose topic appears nowhere else in that unit, excluding transition sentences that bridge directly to an adjacent section |
 | R11 | An exhibit caption carries what reading the exhibit needs, and no more | A caption that repeats what is already drawn in the exhibit, or carries detail the reader does not need to read the exhibit |
 
-R2 fires on any of six signals.
+R2 fires on any of these signals, and on another of its own kind.
 
 - A figure that needs a definition, baseline or conversion from elsewhere.
 - A figure in an internal or tool-specific unit or scale with no plain
