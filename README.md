@@ -12,7 +12,7 @@ plugin of its own, so you install the one you want and leave the rest.
 | Plugin | Ships | What it is for | Verified against |
 | --- | --- | --- | --- |
 | [version-control](plugins/version-control) | `use-jujutsu-safely` | Working inside a Jujutsu repository without losing anyone's files — inspection, changes, history edits, conflicts, recovery, bookmarks, Git remotes | jj 0.47.1, two independent audits plus three re-verification passes |
-| [agent-authoring](plugins/agent-authoring) | `instruction-clarity`, `manuscript-clarity` | Two revision passes, one per reader: agent instructions (`AGENTS.md`, skills, prompts) and long human-facing drafts (papers, reports, announcements) | ASD-STE100 (nine rules) and front-to-back manuscript review (eleven rules, three suppression rules, three questions) |
+| [agent-authoring](plugins/agent-authoring) | `instruction-clarity`, `manuscript-clarity` | Two revision passes, one per reader: agent instructions (`AGENTS.md`, skills, prompts) and long human-facing drafts (papers, reports, announcements) | ASD-STE100 (nine rules) and front-to-back manuscript review (eleven rules, three suppression rules, five questions) |
 
 Without a plugin loader, copy the skill directory itself into wherever your
 agent scans for skills:

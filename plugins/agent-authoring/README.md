@@ -50,7 +50,7 @@ an exhibit placed away from its discussion, two views of one subject that
 disagree, a claim of the authors' own advantage. Three suppression rules fire on
 a finding the pass has already made and stop it, because a reviewer that reports
 every repetition and every reorderable paragraph buries the three findings that
-matter. Three questions are asked of a section after reading it, since a defect
+matter. Five questions are asked of a section after reading it, since a defect
 that consists of a missing sentence cannot fire a scan, and an unstated limit is
 the defect a draft's own author is least able to see.
 
