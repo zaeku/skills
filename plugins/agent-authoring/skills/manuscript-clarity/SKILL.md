@@ -30,10 +30,8 @@ replaces the other.
 
 ### Reading
 
-1. Read front to back, once, slowly. Reading finds the thread and ordering
-   defects that no scan reaches: a passage that jumps between topics or leaves
-   the section's scope, or an explanation that gives a detail before the
-   reader has what it depends on.
+1. Read front to back, once, slowly. Reading finds what no scan reaches, such as
+   an explanation that gives a detail before the reader has what it depends on.
 2. Stop where the reading stumbles. Name that point, not the section holding it.
    Note any wording defect from `Sentences and wording` that you meet here.
 3. Ask the questions at the end of each section.
@@ -118,9 +116,14 @@ Ask these of a section after you read it.
 | Q1 | Where this section reports a comparison, does it name a case the authors lost? |
 | Q2 | Where a claim rests on a number, is the quantity the sentence is about the quantity that was measured? |
 | Q3 | Where this section makes a general claim or recommends a practice, does it name any boundary where the claim stops holding? |
+| Q4 | Does each paragraph of this section build on what the one before it established, rather than returning to a topic an earlier paragraph left open? |
+| Q5 | Does every paragraph of this section stay inside the scope the text states for the section? |
 
 When Q3 answers no, report the missing boundary to the writer. Do not guess
 domain-specific limits.
+
+A defect Q4 or Q5 finds costs the reader more than any single sentence does.
+Weigh it that way in step 6.
 
 ## Sentences and wording
 
