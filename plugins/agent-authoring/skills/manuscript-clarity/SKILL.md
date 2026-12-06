@@ -72,7 +72,7 @@ replaces the other.
 | R7 | A claim of the authors' own ease, speed or advantage is tested for what it implies about a reader who tries to apply or repeat it | A sentence asserting that the work was quick, cheap or simple |
 | R8 | A failure, a limit or a workaround is stated as a plain fact without apologetic or defensive framing | A sentence describing something that did not work, or a route taken around something that blocked it |
 | R9 | A rule, target or relative figure names what it applies to and what it is measured against | A figure the reader can only read against a second one the sentence withholds: a limit, threshold, target, adjustment or relative figure (multiple, percentage or unquantified comparison) with no stated subject, baseline or bound, or with one subject named where the sentence covers several. A figure of another form that withholds the same is the same defect |
-| R10 | A sentence at a boundary belongs to the unit it opens or closes | A first or last sentence of a section or an exhibit whose topic appears nowhere else in that unit, excluding transition sentences that bridge directly to an adjacent section |
+| R10 | A sentence belongs to the unit holding it, and a boundary sentence to the unit it opens or closes | A sentence whose topic appears nowhere else in its paragraph, section or exhibit, most often the first or last of one, excluding transition sentences that bridge directly to an adjacent section |
 | R11 | An exhibit caption carries what reading the exhibit needs, and no more | A caption that repeats what is already drawn in the exhibit, or carries detail the reader does not need to read the exhibit |
 
 R2 fires on any of these signals, and on another of its own kind.
