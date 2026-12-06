@@ -30,8 +30,10 @@ replaces the other.
 
 ### Reading
 
-1. Read front to back, once, slowly. Reading finds the structure defects that no
-   scan reaches.
+1. Read front to back, once, slowly. Reading finds the thread and ordering
+   defects that no scan reaches: a passage that jumps between topics or leaves
+   the section's scope, or an explanation that gives a detail before the
+   reader has what it depends on.
 2. Stop where the reading stumbles. Name that point, not the section holding it.
    Note any wording defect from `Sentences and wording` that you meet here.
 3. Ask the questions at the end of each section.
@@ -118,12 +120,13 @@ domain-specific limits.
 
 ## Sentences and wording
 
-Three defects of wording belong to `instruction-clarity`. Cite the rule there.
+Four defects of wording belong to `instruction-clarity`. Cite the rule there.
 
 | Defect | Rule there |
 |---|---|
-| A sentence that cannot be read in one breath | 8, long sentences are a smell |
-| Two terms for one concept | 1, one term per concept |
+| A sentence that cannot be read in one breath, including one broken by a long appositive | 8, long sentences are a smell |
+| Two terms for one concept (where a second term or alias is needed later, introduce it at first mention) | 1, one term per concept |
+| Compression that hides who acts or what a phrase refers to | 5, name the actor |
 | Compression that removes the cues that fix structure | 7, no telegraphic compression |
 
 ## Outside the pass
