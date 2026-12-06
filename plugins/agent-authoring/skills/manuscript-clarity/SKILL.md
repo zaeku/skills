@@ -63,24 +63,26 @@ replaces the other.
 
 | # | Rule | Scan for |
 |---|---|---|
-| R1 | A fact enters the text only after a record attests it | A statement about how something behaved, held firsthand, that no cited record carries and that the sentence does not mark as unattested |
-| R2 | A quantity is usable where it stands | A number the reader cannot use without fetching something from elsewhere. Four signals follow this table |
+| R1 | A fact enters the text only after a record attests it | A firsthand claim about how something behaved or performed that cites no record and does not mark itself as unattested, especially where neighboring claims cite records |
+| R2 | A quantity is usable where it stands | A number the reader cannot resolve without jumping elsewhere in the text or outside it. Five signals follow this table |
 | R3 | An exhibit sits where it is discussed, and a passage naming what an exhibit shows points at the part that shows it | An exhibit referenced in one section and placed in another; a description of something an exhibit carries, with no pointer to the part |
 | R4 | Two representations of the same system agree on what it contains | A component present in one representation and absent from another of the same scope; a comparison set that changes between sections with no statement that it changed |
 | R5 | Space is proportional to the work a thing does in the argument | A thing holding a large share of an exhibit or a paragraph and carrying little in the surrounding text; a thing the text asserts matters and then shows once or not at all |
 | R6 | A sequence of references runs in one direction | Two adjacent references whose order reverses the sequence the list is built on, chronology included |
 | R7 | A claim of the authors' own ease, speed or advantage is tested for what it implies about a reader who repeats the work | A sentence asserting that the work was quick, cheap or simple |
-| R8 | A failure, a limit or a workaround is stated plainly, and worded so it does not read as an admission | A sentence describing something that did not work, or a route taken around something that blocked it |
-| R9 | A constraint names what it constrains | A criterion, a tolerance or a correction with no stated owner, or with one owner named where the sentence covers several |
-| R10 | A sentence at a boundary belongs to the unit it opens or closes | A first or last sentence of a section or an exhibit whose topic appears nowhere else in that unit |
+| R8 | A failure, a limit or a workaround is stated as a plain fact without apologetic or defensive framing | A sentence describing something that did not work, or a route taken around something that blocked it |
+| R9 | A constraint or relative figure names what it applies to and what it is measured against | A criterion, tolerance, correction, speedup or percentage with no stated owner, baseline or threshold, or with one owner named where the sentence covers several |
+| R10 | A sentence at a boundary belongs to the unit it opens or closes | A first or last sentence of a section or an exhibit whose topic appears nowhere else in that unit, excluding transition sentences that bridge directly to an adjacent section |
 
-R2 fires on any of four signals.
+R2 fires on any of five signals.
 
 - A number that needs a constant, a definition or a conversion from elsewhere.
 - A number in a unit local to the apparatus.
 - One number where the reader cannot tell whether it bounds an interval or
   divides it.
 - A rate with no denominator.
+- Numbers the reader cannot combine where they stand, such as percentages
+  summing past 100 with no statement that categories overlap.
 
 Where `references/examples.local.md` exists, it carries each rule as it fired on
 a real text. Read it once a scan has fired and the fix is not obvious.
@@ -93,7 +95,7 @@ reaching the writer. S3 keeps the finding and stops you from choosing one order.
 | # | Rule | Fires when |
 |---|---|---|
 | S1 | Repetition is not itself a defect. The test is whether the repeat helps understanding where it stands | You are about to remove something because it already appears elsewhere |
-| S2 | A restructure that breaks a link costs more than the disorder it removes | You are about to propose moving or inserting a section |
+| S2 | A restructure that separates two sections that depend on each other costs more than the disorder it removes | You are about to propose moving or inserting a section |
 | S3 | Several orders compete and none is superior. Name the competing orders and their strengths, and do not choose | You would reorder content on grounds of flow, strength of claim, or sequence |
 
 An order that competes with another is usually chronology against flow of
@@ -107,6 +109,10 @@ Ask these of a section after you read it.
 |---|---|
 | Q1 | Where this section reports a comparison, does it name a case the authors lost? |
 | Q2 | Where a claim rests on a number, is the quantity the sentence is about the quantity that was measured? |
+| Q3 | Where this section makes a general claim or recommends a practice, does it name any boundary where the claim stops holding? |
+
+When Q3 answers no, report the missing boundary to the writer. Do not guess
+domain-specific limits.
 
 ## Sentences and wording
 
