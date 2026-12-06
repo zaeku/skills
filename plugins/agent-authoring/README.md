@@ -45,8 +45,8 @@ a clean pass here is not a complete review.
 A paper, a report, a release announcement. The skill reads front to back at the
 pace of a reader and stops where the reading stumbles.
 
-Ten rules fire on a sentence: a number the reader cannot use where it stands, an
-exhibit placed away from its discussion, two representations of one system that
+Eleven rules fire on a sentence: a figure the reader cannot use where it stands,
+an exhibit placed away from its discussion, two views of one subject that
 disagree, a claim of the authors' own advantage. Three suppression rules fire on
 a finding the pass has already made and stop it, because a reviewer that reports
 every repetition and every reorderable paragraph buries the three findings that

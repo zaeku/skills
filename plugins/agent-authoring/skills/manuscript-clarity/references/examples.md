@@ -15,11 +15,15 @@ is asserted firsthand with no record and no note marking it as unattested.
 **Fix:** Cite the test log that measured startup time, or mark the figure as an
 unverified estimate.
 
-## R2 — a quantity the reader must jump to resolve
+## R2 — a figure or setting the reader must jump to resolve
 
-- *Apparatus-local unit:* "The greenhouse vent drifted by 4.2 ticks per hour."
-  (Where one tick is defined three pages earlier as 0.5 degrees.)
+- *Internal or tool-specific unit:* "The greenhouse vent drifted by 4.2 ticks
+  per hour." (Where one tick is defined three pages earlier as 0.5 degrees.)
   **Fix:** "about 2.1 degrees per hour (4.2 ticks per hour)."
+- *Setting stated in place of its effect:* "The branch ran on quota tier 3
+  during the holiday rush." (Where the sentence is about how many orders the
+  branch could process, and tier 3 is defined in an appendix.)
+  **Fix:** "capped at 400 orders per hour (quota tier 3)."
 - *Interval or step:* "We ran a 15-minute moisture sweep."
   **Fix:** State whether 15 minutes is the total duration or the sampling
   interval ("a sweep sampled every 15 minutes").
@@ -59,6 +63,18 @@ unreadable parcels to a manual re-label lane."
 - **Does not fire (transition):** Ending the same section with "Next, Section 4
   traces how those battery replacements affect annual maintenance cost." That
   sentence bridges directly to the next section.
+
+## R11 — exhibit caption repeating the exhibit or carrying extra detail
+
+**Draft:** "Figure 2: Monthly transit ridership by line (blue = North, orange =
+South; y-axis in thousands of rides). Data exported on Tuesday after the
+steering call."
+
+**Why it fires:** The legend and y-axis unit are already drawn on the chart, and
+the export timing does not help read the figure.
+
+**Fix:** "Figure 2: Monthly transit ridership by line, 2024–2025." (If an
+in-chart callout helps a reader understand the figure on its own, S1 keeps it.)
 
 ## S2 — separating two sections that depend on each other
 

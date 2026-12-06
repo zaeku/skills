@@ -40,7 +40,7 @@ replaces the other.
 
 ### Scanning
 
-4. Take the rules in order, R1 through R10. Apply each one to the whole text,
+4. Take the rules in order, R1 through R11. Apply each one to the whole text,
    one rule at a time. A rule you skipped has not reported that it found
    nothing.
 
@@ -65,21 +65,25 @@ replaces the other.
 
 | # | Rule | Scan for |
 |---|---|---|
-| R1 | A fact enters the text only after a record attests it | A firsthand claim about how something behaved or performed that cites no record and does not mark itself as unattested, especially where neighboring claims cite records |
-| R2 | A quantity is usable where it stands | A number the reader cannot resolve without jumping elsewhere in the text or outside it. Five signals follow this table |
+| R1 | A factual claim enters the text only after a source or record attests it | A factual claim presented from firsthand knowledge that cites no source or evidence and does not mark itself as unverified, especially where neighboring claims cite sources |
+| R2 | A figure or reference is usable where it stands | A figure, term or setting the reader cannot interpret without jumping elsewhere in the text or outside it. Six signals follow this table |
 | R3 | An exhibit sits where it is discussed, and a passage naming what an exhibit shows points at the part that shows it | An exhibit referenced in one section and placed in another; a description of something an exhibit carries, with no pointer to the part |
-| R4 | Two representations of the same system agree on what it contains | A component present in one representation and absent from another of the same scope; a comparison set that changes between sections with no statement that it changed |
+| R4 | Two views of the same subject agree on what they include | An item present in one view (list, table, diagram or summary) and absent from another of the same scope; a comparison set that changes between sections with no statement that it changed |
 | R5 | Space is proportional to the work a thing does in the argument | A thing holding a large share of an exhibit or a paragraph and carrying little in the surrounding text; a thing the text asserts matters and then shows once or not at all |
 | R6 | A sequence of references runs in one direction | Two adjacent references whose order reverses the sequence the list is built on, chronology included |
-| R7 | A claim of the authors' own ease, speed or advantage is tested for what it implies about a reader who repeats the work | A sentence asserting that the work was quick, cheap or simple |
+| R7 | A claim of the authors' own ease, speed or advantage is tested for what it implies about a reader who tries to apply or repeat it | A sentence asserting that the work was quick, cheap or simple |
 | R8 | A failure, a limit or a workaround is stated as a plain fact without apologetic or defensive framing | A sentence describing something that did not work, or a route taken around something that blocked it |
-| R9 | A constraint or relative figure names what it applies to and what it is measured against | A criterion, tolerance, correction, speedup or percentage with no stated owner, baseline or threshold, or with one owner named where the sentence covers several |
+| R9 | A rule, target or relative figure names what it applies to and what it is measured against | A limit, threshold, target, adjustment or relative figure (multiple, percentage or unquantified comparison) with no stated subject, baseline or bound, or with one subject named where the sentence covers several |
 | R10 | A sentence at a boundary belongs to the unit it opens or closes | A first or last sentence of a section or an exhibit whose topic appears nowhere else in that unit, excluding transition sentences that bridge directly to an adjacent section |
+| R11 | An exhibit caption carries what reading the exhibit needs, and no more | A caption that repeats what is already drawn in the exhibit, or carries detail the reader does not need to read the exhibit |
 
-R2 fires on any of five signals.
+R2 fires on any of six signals.
 
-- A number that needs a constant, a definition or a conversion from elsewhere.
-- A number in a unit local to the apparatus.
+- A figure that needs a definition, baseline or conversion from elsewhere.
+- A figure in an internal or tool-specific unit or scale with no plain
+  equivalent.
+- An input or setting stated where the sentence is about its effect, or a
+  setting in a caption that only makes sense after reading the body text.
 - One number where the reader cannot tell whether it bounds an interval or
   divides it.
 - A rate with no denominator.
