@@ -11,7 +11,8 @@ of a reader, stopping where the reading stumbles.
 It holds three kinds of check.
 
 - **Rules** fire on a sentence.
-- **Suppression rules** fire on a finding you have already made, and stop it.
+- **Suppression rules** fire on a finding you have already made, and drop it or
+  stop you from choosing one order.
 - **Questions** you ask of a section after you read it. A defect that consists
   of a missing sentence fires no scan, so nothing else catches one.
 
@@ -19,6 +20,9 @@ Two words carry fixed roles below. The **writer** is the person you report to.
 The **author** is whoever wrote the text, who may be someone else.
 
 ## Procedure
+
+Report findings only. Do not rewrite the draft until the writer asks; a rewrite
+hides which defects you found and takes the verdict away from the writer.
 
 The pass goes over the text twice. The reading finds what a reader meets. The
 scanning finds what a reader does not notice and pays for anyway. Neither one
@@ -29,6 +33,7 @@ replaces the other.
 1. Read front to back, once, slowly. Reading finds the structure defects that no
    scan reaches.
 2. Stop where the reading stumbles. Name that point, not the section holding it.
+   Note any wording defect from `Sentences and wording` that you meet here.
 3. Ask the questions at the end of each section.
 
 ### Scanning
@@ -37,16 +42,22 @@ replaces the other.
    one rule at a time. A rule you skipped has not reported that it found
    nothing.
 
+### Filtering
+
+5. Check every candidate finding against the suppression rules, S1 through S3.
+   Drop any finding that S1 or S2 suppresses. Where S3 fires, keep the finding
+   as a pair of competing orders without choosing one.
+
 ### Reporting
 
-5. Order the findings by what they cost the reader, and report them in that
-   order. A section with no defect gets none.
-6. Where two findings cost the same, the one a rule found comes first.
-7. Mark where the ones worth acting on now end. A flat list of twenty leaves
+6. Order the findings by what they cost the reader. Report them in that order.
+   A section with no defect gets none.
+7. Where two findings cost the same, put the one a rule found first.
+8. Mark where the ones worth acting on now end. A flat list of twenty leaves
    the writer no way to tell which three matter.
-8. Stop there and wait for the writer.
-9. Hold an opinion. Give the arguments on both sides. The verdict is the
-   writer's.
+9. Hold an opinion, except where S3 applies. Give the arguments on both sides.
+   The verdict is the writer's.
+10. Stop there and wait for the writer.
 
 ## Rules
 
@@ -76,8 +87,8 @@ a real text. Read it once a scan has fired and the fix is not obvious.
 
 ## Suppression rules
 
-These fire on a finding you have already made, and stop it from reaching the
-writer.
+These fire on a finding you have already made. S1 and S2 stop the finding from
+reaching the writer. S3 keeps the finding and stops you from choosing one order.
 
 | # | Rule | Fires when |
 |---|---|---|
@@ -100,7 +111,6 @@ Ask these of a section after you read it.
 ## Sentences and wording
 
 Three defects of wording belong to `instruction-clarity`. Cite the rule there.
-A second copy of a rule drifts from the first.
 
 | Defect | Rule there |
 |---|---|
