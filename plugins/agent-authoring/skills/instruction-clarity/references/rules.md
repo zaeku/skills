@@ -179,10 +179,10 @@ Four things survive this test and stay in the file:
 - A worked example. The example is the instruction.
 - A constraint restated at the end of a long document.
 
-## 10 — Name concrete targets for a search
+## 10 — Name concrete targets and their category for a search
 
-An instruction either sends the reader looking through a body of text, or tests
-something already in front of them. The two need different writing.
+Decide first whether the reader has to go looking through a body of text, or
+the instruction applies to work already in hand. The two need different writing.
 
 A search needs targets. "Check what your change could break" names a property,
 and a property is not something a reader can look at. Name what to look at:
@@ -194,15 +194,13 @@ and a property is not something a reader can look at. Name what to look at:
 The list is what makes the instruction act. Remove it and the sentence still
 reads, which is why this defect survives a review that only checks sentences.
 
-A list also closes what it names, so end it with the general category the
+A search list also closes what it names, so state the general category the
 targets belong to. Without that line, a target nobody listed stops counting:
 
 > … and anywhere else that names it.
 
-Work already in hand needs no targets. "New logic whose error would leave the
-output looking right leaves a check behind" applies to the code already
-written; there is nothing to find. Examples there restate the condition and
-close it at the same time, so they cost tokens twice.
-
-Decide which the instruction is before you write it. The question is whether
-the reader has to go looking.
+Work already in hand needs no examples. "Write a check for any new logic that
+can fail silently" applies to the code already written; there is nothing to
+find. Examples there restate the condition and close it at the same time, so
+they cost tokens twice. Do not add a catch-all to examples on work already in
+hand — cut the examples instead.
