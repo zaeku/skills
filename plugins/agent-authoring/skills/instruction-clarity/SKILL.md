@@ -12,7 +12,7 @@ referents, and instructions that get partially executed.
 
 The rules below are listed in the order that finds the most defects per pass.
 
-## The nine rules
+## The rules
 
 | # | Rule | Why it matters here | Scan for |
 |---|---|---|---|
@@ -115,7 +115,7 @@ catch.
 
 This skill covers the clarity defects in the table above. Agent instructions
 have other failure modes — instruction precedence, worked examples, trigger
-conditions, positive alternatives to bare prohibitions — that these nine rules
+conditions, positive alternatives to bare prohibitions — that the rules above
 do not cover. Do not treat a clean pass here as a complete review.
 
 `[design-notes.md](references/design-notes.md)` records what was left out of the standard, and

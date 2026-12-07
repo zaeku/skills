@@ -1,4 +1,4 @@
-# The nine rules in full
+# The rules in full
 
 Numbering matches the table in SKILL.md.
 
@@ -178,3 +178,4 @@ Four things survive this test and stay in the file:
 - A negation that overrides a habit the reader arrives with.
 - A worked example. The example is the instruction.
 - A constraint restated at the end of a long document.
+

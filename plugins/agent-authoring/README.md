@@ -33,7 +33,7 @@ from the rule that symptom points at.
 `references/design-notes.md` records which parts of the standard were left out,
 and why.
 
-The scan signals assume an English document. Against another language the nine
+The scan signals assume an English document. Against another language the
 principles still hold, and the signals report nothing usable.
 
 Its scope is narrow on purpose. Instruction precedence, worked examples, and
