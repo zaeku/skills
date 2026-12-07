@@ -25,6 +25,7 @@ The rules below are listed in the order that finds the most defects per pass.
 | 7 | No telegraphic compression | Stripping articles and prepositions to save tokens removes exactly the cues that fix structure | Missing articles, dropped prepositions, dashes standing in for verbs |
 | 8 | Long sentences are a smell, not a limit | A long sentence has usually accumulated a second instruction or a hidden condition | Sentences past ~20 words in procedures, ~25 in prose |
 | 9 | Instructions in the file, reasons outside it | A defended choice describes the draft, not the current state, and an alternative the reader never considered stays in context as text. The consequence that rule 3 requires is the reason that stays | "this is intentional", "the reason … is", a clause that defends a choice the document records, a negation of an alternative nothing points the reader at, an absence explained in the document rather than in the world |
+| 10 | An instruction that sends the reader searching names the forms to search for, and what they are forms of. One that tests what is already in hand names neither | A search with no forms named never fires: the reader has nothing to look at. Forms listed with nothing above them close the instruction, so a form nobody listed stops counting | `find` / `search` / `check every` with no forms named; forms listed with no statement of what they are forms of; a list of examples on an instruction that applies to one thing already in hand |
 
 Rules 1, 2, and 3 account for most real defects. If a pass has to be short, do
 those three.
@@ -100,6 +101,8 @@ instruction text, then start from the rule the symptom points at.
 | Does nothing, or asks who should act | 5 |
 | Interprets a phrase in an unintended sense | 6, then 7 |
 | Does the thing the document argued against | 9 — the rejected alternative is in the file as text |
+| Never acts on a rule it was given | 10 — check whether the rule says what to look for |
+| Acts on a rule, but misses a case nobody listed | 10 — the forms have nothing above them |
 
 If the instruction text is clean under every rule, say so and stop. The cause is
 then outside this skill's scope — see the Scope section.
@@ -114,9 +117,9 @@ fit reports clean text as defective, and misses the defect it was written to
 catch.
 
 This skill covers the clarity defects in the table above. Agent instructions
-have other failure modes — instruction precedence, worked examples, trigger
-conditions, positive alternatives to bare prohibitions — that the rules above
-do not cover. Do not treat a clean pass here as a complete review.
+have other failure modes — instruction precedence, worked examples, the
+conditions under which a document is invoked at all, positive alternatives to
+bare prohibitions — that the rules above do not cover. Do not treat a clean pass here as a complete review.
 
 `[design-notes.md](references/design-notes.md)` records what was left out of the standard, and
 where the skill goes past it. Read it before extending or editing this skill.

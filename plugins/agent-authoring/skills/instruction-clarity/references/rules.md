@@ -179,3 +179,30 @@ Four things survive this test and stay in the file:
 - A worked example. The example is the instruction.
 - A constraint restated at the end of a long document.
 
+## 10 — Name the forms a search looks for
+
+An instruction either sends the reader looking through a body of text, or tests
+something already in front of them. The two need different writing.
+
+A search needs an index. "Check what your change could break" names a property,
+and a property is not something a reader can look at. Name the forms:
+
+> Before changing what a flag, a subcommand or a key is, search the prose for
+> it: error messages, the documentation, the agent-facing instructions, and the
+> rules of any layer that governs the code.
+
+The list is what makes the instruction act. Remove it and the sentence still
+reads, which is why this defect survives a review that only checks sentences.
+
+A list also closes what it names, so say what the forms are forms of. Without
+that line, a form nobody listed stops counting:
+
+> … and anywhere else that names it.
+
+A test needs no index. "New logic whose error would leave the output looking
+right leaves a check behind" applies to the code already written; there is
+nothing to find. A list of examples there restates the condition and closes it
+at the same time, so it costs tokens twice.
+
+Decide which the instruction is before you write it. The question is whether
+the reader has to go looking.
