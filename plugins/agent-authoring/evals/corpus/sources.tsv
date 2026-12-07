@@ -1,0 +1,9 @@
+# Third-party skill files reviewed by the real-ext-* eval cases.
+# The files are not kept in this repository. corpus/fetch.sh builds the cases
+# from the pinned commits below. Columns: case, repo, commit, path.
+subagent	obra/superpowers	22f0b463e7a5e579904dd6211a520321035526f7	skills/subagent-driven-development/SKILL.md
+writing-skills	obra/superpowers	22f0b463e7a5e579904dd6211a520321035526f7	skills/writing-skills/SKILL.md
+debugging	obra/superpowers	22f0b463e7a5e579904dd6211a520321035526f7	skills/systematic-debugging/SKILL.md
+wayfinder	mattpocock/skills	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	skills/engineering/wayfinder/SKILL.md
+writing-for-agents	mattpocock/skills	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	skills/productivity/writing-for-agents/SKILL.md
+diagnosing-bugs	mattpocock/skills	b2fb44151ea2afdfc7a15b5928eff495285e2dc4	skills/engineering/diagnosing-bugs/SKILL.md
