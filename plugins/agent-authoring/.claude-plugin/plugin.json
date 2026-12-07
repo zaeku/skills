@@ -1,6 +1,6 @@
 {
   "name": "agent-authoring",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Two revision passes, one per reader. instruction-clarity applies nine rules to text an agent will read. manuscript-clarity reads a draft people will read, front to back, for the defects a reader meets.",
   "author": {
     "name": "zaeku",
