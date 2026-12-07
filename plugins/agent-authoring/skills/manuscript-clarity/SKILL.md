@@ -1,6 +1,6 @@
 ---
 name: manuscript-clarity
-description: A revision pass for a long text that people will read — a paper, a report, a release announcement, a README. Use it when the user is revising, tightening or reviewing such a draft, when they ask what a reader will stumble over, and on a section they have just rewritten. It finds numbers a reader cannot use where they stand, exhibits placed away from their discussion, claims of the authors' own advantage, and limits the draft never states. For instructions a model will read, use instruction-clarity instead.
+description: A revision pass for a long text that people will read — a paper, a report, a release announcement, a README. Use it whenever the user asks whether a draft reads cleanly or reads well, asks what a reader will stumble over, or asks you to review, tighten or revise such a draft, including a section they have just rewritten. It finds numbers a reader cannot use where they stand, exhibits placed away from their discussion, claims of the authors' own advantage, and limits the draft never states. For instructions a model will read, use instruction-clarity instead.
 ---
 
 # Manuscript Clarity
