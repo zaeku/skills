@@ -25,7 +25,7 @@ The rules below are listed in the order that finds the most defects per pass.
 | 7 | No telegraphic compression | Stripping articles and prepositions to save tokens removes exactly the cues that fix structure | Missing articles, dropped prepositions, dashes standing in for verbs |
 | 8 | Long sentences are a smell, not a limit | A long sentence has usually accumulated a second instruction or a hidden condition | Sentences past ~20 words in procedures, ~25 in prose |
 | 9 | Instructions in the file, reasons outside it | A defended choice describes the draft, not the current state, and an alternative the reader never considered stays in context as text. The consequence that rule 3 requires is the reason that stays | "this is intentional", "the reason … is", a clause that defends a choice the document records, a negation of an alternative nothing points the reader at, an absence explained in the document rather than in the world |
-| 10 | An instruction that sends the reader searching names the forms to search for, and what they are forms of. One that tests what is already in hand names neither | A search with no forms named never fires: the reader has nothing to look at. Forms listed with nothing above them close the instruction, so a form nobody listed stops counting | `find` / `search` / `check every` with no forms named; forms listed with no statement of what they are forms of; a list of examples on an instruction that applies to one thing already in hand |
+| 10 | Name concrete targets for a search. On work already in hand, skip the examples | A search that names only a property gives the reader nothing to look for, so it never fires. A list with no general category narrows the rule to the listed items, and on work already in hand examples only narrow it | `find` / `search` / `check every` naming only a property with no concrete targets; a target list with no general category or catch-all; examples listed on a rule about the item already in front of the reader |
 
 Rules 1, 2, and 3 account for most real defects. If a pass has to be short, do
 those three.
@@ -101,8 +101,8 @@ instruction text, then start from the rule the symptom points at.
 | Does nothing, or asks who should act | 5 |
 | Interprets a phrase in an unintended sense | 6, then 7 |
 | Does the thing the document argued against | 9 — the rejected alternative is in the file as text |
-| Never acts on a rule it was given | 10 — check whether the rule says what to look for |
-| Acts on a rule, but misses a case nobody listed | 10 — the forms have nothing above them |
+| Never acts on a rule it was given | 10 — check whether the rule names concrete targets |
+| Acts on a rule, but misses a case nobody listed | 10 — the target list has no general category |
 
 If the instruction text is clean under every rule, say so and stop. The cause is
 then outside this skill's scope — see the Scope section.

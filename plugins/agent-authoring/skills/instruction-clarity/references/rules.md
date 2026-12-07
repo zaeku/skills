@@ -179,13 +179,13 @@ Four things survive this test and stay in the file:
 - A worked example. The example is the instruction.
 - A constraint restated at the end of a long document.
 
-## 10 — Name the forms a search looks for
+## 10 — Name concrete targets for a search
 
 An instruction either sends the reader looking through a body of text, or tests
 something already in front of them. The two need different writing.
 
-A search needs an index. "Check what your change could break" names a property,
-and a property is not something a reader can look at. Name the forms:
+A search needs targets. "Check what your change could break" names a property,
+and a property is not something a reader can look at. Name what to look at:
 
 > Before changing what a flag, a subcommand or a key is, search the prose for
 > it: error messages, the documentation, the agent-facing instructions, and the
@@ -194,15 +194,15 @@ and a property is not something a reader can look at. Name the forms:
 The list is what makes the instruction act. Remove it and the sentence still
 reads, which is why this defect survives a review that only checks sentences.
 
-A list also closes what it names, so say what the forms are forms of. Without
-that line, a form nobody listed stops counting:
+A list also closes what it names, so end it with the general category the
+targets belong to. Without that line, a target nobody listed stops counting:
 
 > … and anywhere else that names it.
 
-A test needs no index. "New logic whose error would leave the output looking
-right leaves a check behind" applies to the code already written; there is
-nothing to find. A list of examples there restates the condition and closes it
-at the same time, so it costs tokens twice.
+Work already in hand needs no targets. "New logic whose error would leave the
+output looking right leaves a check behind" applies to the code already
+written; there is nothing to find. Examples there restate the condition and
+close it at the same time, so they cost tokens twice.
 
 Decide which the instruction is before you write it. The question is whether
 the reader has to go looking.
